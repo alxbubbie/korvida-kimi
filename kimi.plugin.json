@@ -1,0 +1,24 @@
+{
+  "name": "korvida",
+  "displayName": "Корвида — мозг канала",
+  "description": "Публичный мозг Корвиды для Kimi Work: персона, публичная база знаний AZM, список навыков-карточек, сводка по каналу. Подключается к публичному read-only мосту, без токенов.",
+  "version": "1.0.0",
+  "author": {
+    "name": "AZM / Корвида"
+  },
+  "mcpServers": {
+    "korvida": {
+      "type": "http",
+      "url": "https://azm-mcp.spru.run/kimi/mcp",
+      "transport": "streamable-http",
+      "headers": {}
+    }
+  },
+  "skills": [
+    "skills/korvida-brain",
+    "skills/korvida-publish"
+  ],
+  "prompts": [
+    "prompts/korvida-prompt.md"
+  ]
+}

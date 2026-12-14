@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.alxbubbie/korvida",
+  "description": "Публичный read-only мост Корвиды для Kimi Work: персона, публичная база знаний AZM, навыки-карточки, сводка по каналу.",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcp",
+      "registryBaseUrl": "https://azm-mcp.spru.run/",
+      "identifier": "korvida/kimi",
+      "version": "1.0.0",
+      "transport": {
+        "type": "streamable-http",
+        "url": "https://azm-mcp.spru.run/kimi/mcp"
+      },
+      "runtimeArguments": []
+    }
+  ],
+  "remotes": []
+}
