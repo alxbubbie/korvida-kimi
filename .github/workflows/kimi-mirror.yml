@@ -1,0 +1,42 @@
+name: Kimi → Корвида (зеркало)
+
+# Забирает принятые с мака скилы и промты (POST /kimi/ingest → /kimi/mirror)
+# и коммитит их в репозиторий: skills/<имя>/SKILL.md и prompts/<имя>.md.
+# Диалоги Kimi в зеркале отсутствуют и в репозиторий не попадают никогда.
+# Токен приёма лежит в секрете репозитория (KIMI_INGEST_TOKEN), в коде его нет.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Забрать зеркало
+        env:
+          INGEST_TOKEN: ${{ secrets.KIMI_INGEST_TOKEN }}
+        run: |
+          set -euo pipefail
+          curl -fsS -m 60 -H "x-ingest-token: ${INGEST_TOKEN}" \
+            https://azm-mcp.spru.run/kimi/mirror > mirror.json
+          python3 mirror_apply.py mirror.json
+      - name: Commit
+        run: |
+          git config user.name "korvida-mirror"
+          git config user.email "korvida-mirror@users.noreply.github.com"
+          git add -A skills prompts
+          if git diff --cached --quiet; then
+            echo "изменений нет"
+          else
+            git commit -m "chore(kimi): зеркало скилов и промтов с мака"
+            git push
+          fi
