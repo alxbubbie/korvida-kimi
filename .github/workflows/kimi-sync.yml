@@ -1,0 +1,14 @@
+name: Kimi → Корвида (ежедневная синхронизация)
+
+on:
+  schedule:
+    # каждый день в 06:17 UTC (09:17 МСК)
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Потянуть скилы и промты Kimi в vault Корвиды
+        run: curl -fsS -m 60 https://azm-mcp.spru.run/kimi/sync
